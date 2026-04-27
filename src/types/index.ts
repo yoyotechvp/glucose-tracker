@@ -6,10 +6,15 @@ export interface BloodSugarRecord {
   note?: string;
 }
 
-export interface MealRecord {
+export interface FoodItem {
   id: string;
   name: string;
   portion: string;
+}
+
+export interface MealRecord {
+  id: string;
+  foods: FoodItem[];
   timestamp: number;
   type: 'breakfast' | 'lunch' | 'dinner' | 'snack';
 }
