@@ -13,29 +13,27 @@ const AddRecordForm: React.FC<AddRecordFormProps> = ({ onAdd }) => {
   const [bloodSugarValue, setBloodSugarValue] = useState<string>('');
   const [bloodSugarType, setBloodSugarType] = useState<'fasting' | 'afterMeal'>('fasting');
   const [bloodSugarNote, setBloodSugarNote] = useState<string>('');
+  const [bloodSugarTimestamp, setBloodSugarTimestamp] = useState<string>(new Date().toISOString().slice(0, 16));
   
   // 餐食记录状态
   const [mealType, setMealType] = useState<'breakfast' | 'lunch' | 'dinner' | 'snack'>('breakfast');
-  const [foods, setFoods] = useState<FoodItem[]>([]);
-  const [foodName, setFoodName] = useState<string>('');
-  const [foodPortion, setFoodPortion] = useState<string>('');
+  const [foods, setFoods] = useState<FoodItem[]>([{ id: Date.now().toString(), name: '', portion: '' }]);
+  const [mealTimestamp, setMealTimestamp] = useState<string>(new Date().toISOString().slice(0, 16));
 
-  const handleAddFood = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (foodName && foodPortion) {
-      const newFood: FoodItem = {
-        id: `food-${Date.now()}`,
-        name: foodName,
-        portion: foodPortion
-      };
-      setFoods([...foods, newFood]);
-      setFoodName('');
-      setFoodPortion('');
+  const addFoodItem = () => {
+    setFoods([...foods, { id: Date.now().toString(), name: '', portion: '' }]);
+  };
+
+  const removeFoodItem = (id: string) => {
+    if (foods.length > 1) {
+      setFoods(foods.filter(food => food.id !== id));
     }
   };
 
-  const handleRemoveFood = (foodId: string) => {
-    setFoods(foods.filter(food => food.id !== foodId));
+  const updateFoodItem = (id: string, field: 'name' | 'portion', value: string) => {
+    setFoods(foods.map(food => 
+      food.id === id ? { ...food, [field]: value } : food
+    ));
   };
 
   const handleSubmitBloodSugar = (e: React.FormEvent) => {
@@ -47,30 +45,40 @@ const AddRecordForm: React.FC<AddRecordFormProps> = ({ onAdd }) => {
         type: 'bloodSugar' as const,
         value,
         bloodSugarType,
-        timestamp: Date.now(),
+        timestamp: new Date(bloodSugarTimestamp).getTime(),
         note: bloodSugarNote
       };
       storageService.addRecord(newRecord);
       setBloodSugarValue('');
       setBloodSugarType('fasting');
       setBloodSugarNote('');
+      setBloodSugarTimestamp(new Date().toISOString().slice(0, 16));
       onAdd();
     }
   };
 
   const handleSubmitMeal = (e: React.FormEvent) => {
     e.preventDefault();
+    
+    // 验证所有食物项
+    const allFoodsValid = foods.every(food => food.name.trim() && food.portion.trim());
+    if (!allFoodsValid) {
+      alert('请填写所有食物的名称和份量');
+      return;
+    }
+
     if (foods.length > 0) {
       const newRecord = {
         id: `meal-${Date.now()}`,
         type: 'meal' as const,
         foods,
         mealType,
-        timestamp: Date.now()
+        timestamp: new Date(mealTimestamp).getTime()
       };
       storageService.addRecord(newRecord);
       setMealType('breakfast');
-      setFoods([]);
+      setFoods([{ id: Date.now().toString(), name: '', portion: '' }]);
+      setMealTimestamp(new Date().toISOString().slice(0, 16));
       onAdd();
     }
   };
@@ -137,6 +145,16 @@ const AddRecordForm: React.FC<AddRecordFormProps> = ({ onAdd }) => {
           </div>
           
           <div className="form-group">
+            <label>时间</label>
+            <input
+              type="datetime-local"
+              value={bloodSugarTimestamp}
+              onChange={(e) => setBloodSugarTimestamp(e.target.value)}
+              required
+            />
+          </div>
+          
+          <div className="form-group">
             <label htmlFor="bloodSugarNote">备注</label>
             <input
               type="text"
@@ -168,53 +186,63 @@ const AddRecordForm: React.FC<AddRecordFormProps> = ({ onAdd }) => {
             </select>
           </div>
           
+          <div className="form-group">
+            <label>时间</label>
+            <input
+              type="datetime-local"
+              value={mealTimestamp}
+              onChange={(e) => setMealTimestamp(e.target.value)}
+              required
+            />
+          </div>
+          
           <div className="foods-section">
             <h3>食物</h3>
-            {foods.length > 0 && (
-              <ul className="foods-list">
-                {foods.map((food) => (
-                  <li key={food.id} className="food-item">
-                    <span className="food-name">{food.name}</span>
-                    <span className="food-portion">{food.portion}</span>
+            {foods.map((food, index) => (
+              <div key={food.id} className="food-item">
+                <div className="food-item-header">
+                  <span>食物 {index + 1}</span>
+                  {foods.length > 1 && (
                     <button
                       type="button"
                       className="remove-food-btn"
-                      onClick={() => handleRemoveFood(food.id)}
+                      onClick={() => removeFoodItem(food.id)}
                     >
                       移除
                     </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-            
-            <form onSubmit={handleAddFood} className="add-food-form">
-              <div className="form-row">
-                <div className="form-group">
-                  <label htmlFor="foodName">食物名称</label>
-                  <input
-                    type="text"
-                    id="foodName"
-                    value={foodName}
-                    onChange={(e) => setFoodName(e.target.value)}
-                    required
-                  />
+                  )}
                 </div>
-                <div className="form-group">
-                  <label htmlFor="foodPortion">份量</label>
-                  <input
-                    type="text"
-                    id="foodPortion"
-                    value={foodPortion}
-                    onChange={(e) => setFoodPortion(e.target.value)}
-                    required
-                  />
+                <div className="food-item-fields">
+                  <div className="form-group">
+                    <label>食物名称</label>
+                    <input
+                      type="text"
+                      value={food.name}
+                      onChange={(e) => updateFoodItem(food.id, 'name', e.target.value)}
+                      placeholder="例如：米饭、蔬菜、肉类等"
+                      required
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label>份量</label>
+                    <input
+                      type="text"
+                      value={food.portion}
+                      onChange={(e) => updateFoodItem(food.id, 'portion', e.target.value)}
+                      placeholder="例如：1碗、100g、1份等"
+                      required
+                    />
+                  </div>
                 </div>
               </div>
-              <button type="submit" className="add-food-btn">
-                添加食物
-              </button>
-            </form>
+            ))}
+            <button
+              type="button"
+              className="add-food-btn"
+              onClick={addFoodItem}
+            >
+              添加食物
+            </button>
           </div>
           
           <button type="submit" className="submit-btn" disabled={foods.length === 0}>
