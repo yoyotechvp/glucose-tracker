@@ -373,17 +373,34 @@ body {
 }
 
 .food-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: var(--spacing-sm);
-  background-color: #f5f5f5;
+  margin-bottom: var(--spacing-md);
+  padding: var(--spacing-md);
+  background-color: #f9f9f9;
   border-radius: var(--border-radius-sm);
   transition: all 0.3s ease;
 }
 
 .food-item:hover {
-  background-color: #f0f0f0;
+  background-color: #f5f5f5;
+}
+
+.food-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-sm);
+}
+
+.food-item-header span {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.food-item-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
 }
 
 .food-name {
