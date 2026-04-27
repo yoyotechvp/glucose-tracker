@@ -69,7 +69,7 @@ export const storageService = {
       });
       
       csv += '\n餐食记录\n';
-      csv += '时间,类型,名称,份量\n';
+      csv += '时间,类型,食物名称,份量\n';
       state.mealRecords.forEach(record => {
         const date = new Date(record.timestamp).toLocaleString('zh-CN');
         let type = '';
@@ -79,7 +79,9 @@ export const storageService = {
           case 'dinner': type = '晚餐'; break;
           case 'snack': type = '加餐'; break;
         }
-        csv += `${date},${type},${record.name},${record.portion}\n`;
+        record.foods.forEach(food => {
+          csv += `${date},${type},${food.name},${food.portion}\n`;
+        });
       });
       
       return csv;

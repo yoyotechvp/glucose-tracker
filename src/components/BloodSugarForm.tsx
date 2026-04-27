@@ -10,6 +10,7 @@ const BloodSugarForm: React.FC<BloodSugarFormProps> = ({ onAdd }) => {
   const [value, setValue] = useState<string>('');
   const [type, setType] = useState<'fasting' | 'afterMeal'>('fasting');
   const [note, setNote] = useState<string>('');
+  const [timestamp, setTimestamp] = useState<string>(new Date().toISOString().slice(0, 16));
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -23,13 +24,14 @@ const BloodSugarForm: React.FC<BloodSugarFormProps> = ({ onAdd }) => {
       id: Date.now().toString(),
       value: bloodSugarValue,
       type,
-      timestamp: Date.now(),
+      timestamp: new Date(timestamp).getTime(),
       note
     };
 
     storageService.addBloodSugarRecord(newRecord);
     setValue('');
     setNote('');
+    setTimestamp(new Date().toISOString().slice(0, 16));
     onAdd();
   };
 
@@ -70,6 +72,15 @@ const BloodSugarForm: React.FC<BloodSugarFormProps> = ({ onAdd }) => {
             餐后2小时
           </label>
         </div>
+      </div>
+      <div className="form-group">
+        <label>时间</label>
+        <input
+          type="datetime-local"
+          value={timestamp}
+          onChange={(e) => setTimestamp(e.target.value)}
+          required
+        />
       </div>
       <div className="form-group">
         <label>备注</label>

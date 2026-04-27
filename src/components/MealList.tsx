@@ -47,12 +47,19 @@ const MealList: React.FC<MealListProps> = ({ records, onUpdate }) => {
             .map((record) => (
               <li key={record.id} className="record-item">
                 <div className="record-header">
-                  <span className="meal-name">{record.name}</span>
                   <span className="meal-type">{getTypeLabel(record.type)}</span>
-                </div>
-                <div className="record-meta">
-                  <span className="portion">份量：{record.portion}</span>
                   <span className="timestamp">{formatDate(record.timestamp)}</span>
+                </div>
+                <div className="foods-list">
+                  <h4>食物列表</h4>
+                  <ul>
+                    {record.foods.map((food) => (
+                      <li key={food.id} className="food-item">
+                        <span className="food-name">{food.name}</span>
+                        <span className="food-portion">{food.portion}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
                 <button
                   className="delete-btn"
