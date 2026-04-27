@@ -15,7 +15,21 @@ export const storageService = {
     try {
       const storedState = localStorage.getItem(STORAGE_KEY);
       if (storedState) {
-        return JSON.parse(storedState);
+        const parsedState = JSON.parse(storedState);
+        // 兼容旧的数据结构
+        if (parsedState.mealRecords) {
+          parsedState.mealRecords = parsedState.mealRecords.map((record: any) => {
+            // 如果是旧的数据结构（有name和portion字段），转换为新的数据结构（foods数组）
+            if (record.name && record.portion && !record.foods) {
+              return {
+                ...record,
+                foods: [{ id: record.id + '-food', name: record.name, portion: record.portion }]
+              };
+            }
+            return record;
+          });
+        }
+        return parsedState;
       }
     } catch (error) {
       console.error('Error loading state from localStorage:', error);
