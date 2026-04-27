@@ -58,7 +58,10 @@ export const storageService = {
           return { records };
         }
         
-        return parsedState;
+        // 确保返回的对象有records字段且为数组
+        if (parsedState && Array.isArray(parsedState.records)) {
+          return parsedState;
+        }
       }
     } catch (error) {
       console.error('Error loading state from localStorage:', error);
