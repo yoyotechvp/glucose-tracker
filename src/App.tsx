@@ -1,17 +1,13 @@
 import { useState, useEffect } from 'react';
-import BloodSugarForm from './components/BloodSugarForm';
-import BloodSugarList from './components/BloodSugarList';
-import MealForm from './components/MealForm';
-import MealList from './components/MealList';
+import AddRecordForm from './components/AddRecordForm';
+import RecordList from './components/RecordList';
 import { storageService } from './services/storage';
 import type { AppState } from './types';
 import './App.css';
 
 function App() {
-  const [activeTab, setActiveTab] = useState<'bloodSugar' | 'meal'>('bloodSugar');
   const [state, setState] = useState<AppState>({
-    bloodSugarRecords: [],
-    mealRecords: []
+    records: []
   });
 
   const loadData = () => {
@@ -29,33 +25,9 @@ function App() {
         <h1>控糖助手</h1>
       </header>
       <main className="app-main">
-        <div className="tabs">
-          <button
-            className={`tab ${activeTab === 'bloodSugar' ? 'active' : ''}`}
-            onClick={() => setActiveTab('bloodSugar')}
-          >
-            血糖记录
-          </button>
-          <button
-            className={`tab ${activeTab === 'meal' ? 'active' : ''}`}
-            onClick={() => setActiveTab('meal')}
-          >
-            餐食记录
-          </button>
-        </div>
-        <div className="tab-content">
-          {activeTab === 'bloodSugar' && (
-            <div className="blood-sugar-section">
-              <BloodSugarForm onAdd={loadData} />
-              <BloodSugarList records={state.bloodSugarRecords} onUpdate={loadData} />
-            </div>
-          )}
-          {activeTab === 'meal' && (
-            <div className="meal-section">
-              <MealForm onAdd={loadData} />
-              <MealList records={state.mealRecords} onUpdate={loadData} />
-            </div>
-          )}
+        <div className="content-container">
+          <AddRecordForm onAdd={loadData} />
+          <RecordList records={state.records} onUpdate={loadData} />
           <div className="export-section">
             <h2>数据导出</h2>
             <div className="export-buttons">

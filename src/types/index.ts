@@ -1,25 +1,28 @@
-export interface BloodSugarRecord {
-  id: string;
-  value: number;
-  type: 'fasting' | 'afterMeal';
-  timestamp: number;
-  note?: string;
-}
-
 export interface FoodItem {
   id: string;
   name: string;
   portion: string;
 }
 
-export interface MealRecord {
+export interface BloodSugarRecord {
   id: string;
-  foods: FoodItem[];
+  type: 'bloodSugar';
+  value: number;
+  bloodSugarType: 'fasting' | 'afterMeal';
   timestamp: number;
-  type: 'breakfast' | 'lunch' | 'dinner' | 'snack';
+  note?: string;
 }
 
+export interface MealRecord {
+  id: string;
+  type: 'meal';
+  foods: FoodItem[];
+  mealType: 'breakfast' | 'lunch' | 'dinner' | 'snack';
+  timestamp: number;
+}
+
+export type Record = BloodSugarRecord | MealRecord;
+
 export interface AppState {
-  bloodSugarRecords: BloodSugarRecord[];
-  mealRecords: MealRecord[];
+  records: Record[];
 }
