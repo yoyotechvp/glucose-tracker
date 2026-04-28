@@ -10,7 +10,7 @@ interface BloodSugarListProps {
 const BloodSugarList: React.FC<BloodSugarListProps> = ({ records, onUpdate }) => {
   const handleDelete = (id: string) => {
     if (window.confirm('确定要删除这条记录吗？')) {
-      storageService.deleteBloodSugarRecord(id);
+      storageService.deleteRecord(id);
       onUpdate();
     }
   };
@@ -52,10 +52,10 @@ const BloodSugarList: React.FC<BloodSugarListProps> = ({ records, onUpdate }) =>
             .map((record) => (
               <li key={record.id} className="record-item">
                 <div className="record-header">
-                  <span className={`status ${getStatusClass(record.value, record.type)}`}>
+                  <span className={`status ${getStatusClass(record.value, record.bloodSugarType)}`}>
                     {record.value} mmol/L
                   </span>
-                  <span className="type">{getTypeLabel(record.type)}</span>
+                  <span className="type">{getTypeLabel(record.bloodSugarType)}</span>
                 </div>
                 <div className="record-meta">
                   <span className="timestamp">{formatDate(record.timestamp)}</span>
