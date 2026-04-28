@@ -145,12 +145,12 @@ function HomePage() {
           <span className="nav-icon">🏠</span>
           <span className="nav-text">首页</span>
         </Link>
+        <Link to="/add" className="nav-item add-btn">
+          <span className="nav-icon">➕</span>
+        </Link>
         <Link to="/history" className="nav-item">
           <span className="nav-icon">📜</span>
           <span className="nav-text">历史</span>
-        </Link>
-        <Link to="/add" className="nav-item add-btn">
-          <span className="nav-icon">➕</span>
         </Link>
       </nav>
     </div>
