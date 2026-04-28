@@ -54,6 +54,10 @@ function HistoryPage() {
       }
     });
 
+    grouped.forEach(group => {
+      group.records.sort((a, b) => a.timestamp - b.timestamp);
+    });
+
     setGroupedRecords(grouped);
   }, []);
 

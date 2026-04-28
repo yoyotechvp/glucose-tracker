@@ -119,7 +119,7 @@ body {
   max-width: 800px;
   margin: 0 auto;
   width: 100%;
-  padding-bottom: calc(80px + var(--spacing-xl));
+  padding-bottom: calc(100px + env(safe-area-inset-bottom));
 }
 
 .date-text {
@@ -369,9 +369,10 @@ body {
   background-color: var(--card-background);
   display: flex;
   justify-content: space-around;
-  align-items: center;
+  align-items: flex-end;
   padding: var(--spacing-sm) var(--spacing-md);
   padding-bottom: calc(var(--spacing-sm) + env(safe-area-inset-bottom));
+  height: calc(60px + env(safe-area-inset-bottom));
   box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.05);
   z-index: 100;
 }
@@ -407,12 +408,12 @@ body {
   align-items: center;
   justify-content: center;
   box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
-  transform: translateY(-12px);
+  margin-bottom: calc(20px + env(safe-area-inset-bottom));
   transition: all 0.3s ease;
 }
 
 .nav-item.add-btn:hover {
-  transform: translateY(-14px) scale(1.05);
+  transform: scale(1.05);
   box-shadow: 0 6px 16px rgba(76, 175, 80, 0.5);
 }
 
