@@ -6,7 +6,7 @@ interface RecordListProps {
   onUpdate: () => void;
 }
 
-const RecordList: React.FC<RecordListProps> = ({ records, onUpdate }) => {
+const RecordList: React.FC<RecordListProps> = ({ records }) => {
   // 按时间戳排序，从新到旧
   const sortedRecords = [...records].sort((a, b) => b.timestamp - a.timestamp);
 

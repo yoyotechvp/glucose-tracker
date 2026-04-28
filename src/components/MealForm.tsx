@@ -39,12 +39,13 @@ const MealForm: React.FC<MealFormProps> = ({ onAdd }) => {
 
     const newRecord: MealRecord = {
       id: Date.now().toString(),
+      type: 'meal',
       foods,
-      type,
+      mealType: type,
       timestamp: new Date(timestamp).getTime()
     };
 
-    storageService.addMealRecord(newRecord);
+    storageService.addRecord(newRecord);
     setFoods([{ id: Date.now().toString(), name: '', portion: '' }]);
     setType('breakfast');
     setTimestamp(new Date().toISOString().slice(0, 16));

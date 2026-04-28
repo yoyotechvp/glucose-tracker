@@ -10,7 +10,7 @@ interface MealListProps {
 const MealList: React.FC<MealListProps> = ({ records, onUpdate }) => {
   const handleDelete = (id: string) => {
     if (window.confirm('确定要删除这条记录吗？')) {
-      storageService.deleteMealRecord(id);
+      storageService.deleteRecord(id);
       onUpdate();
     }
   };
@@ -47,7 +47,7 @@ const MealList: React.FC<MealListProps> = ({ records, onUpdate }) => {
             .map((record) => (
               <li key={record.id} className="record-item">
                 <div className="record-header">
-                  <span className="meal-type">{getTypeLabel(record.type)}</span>
+                  <span className="meal-type">{getTypeLabel(record.mealType)}</span>
                   <span className="timestamp">{formatDate(record.timestamp)}</span>
                 </div>
                 <div className="foods-list">

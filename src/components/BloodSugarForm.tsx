@@ -22,13 +22,14 @@ const BloodSugarForm: React.FC<BloodSugarFormProps> = ({ onAdd }) => {
 
     const newRecord: BloodSugarRecord = {
       id: Date.now().toString(),
+      type: 'bloodSugar',
       value: bloodSugarValue,
-      type,
+      bloodSugarType: type,
       timestamp: new Date(timestamp).getTime(),
       note
     };
 
-    storageService.addBloodSugarRecord(newRecord);
+    storageService.addRecord(newRecord);
     setValue('');
     setNote('');
     setTimestamp(new Date().toISOString().slice(0, 16));
